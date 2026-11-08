@@ -143,3 +143,31 @@ footer { background: var(--ink); border-radius: 1.6rem 1.6rem 0 0; margin-top: 3
   .intro { border-radius: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* === Layout pass 2026-11-07: header row, visible mobile menu, full product photos, contact cards === */
+html, body { overflow-x: clip; }
+@media (min-width: 701px) {
+  #main-header > .container { display: flex !important; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .6rem 1.5rem !important; }
+  #main-header nav { margin: 0 !important; }
+  .branding { padding: 0 !important; }
+}
+.branding-logo-box img { max-height: 52px !important; }
+/* Products: photo fills the card top */
+.product-card img { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; margin: 0 0 .8rem !important; background: none !important; }
+.product-card button { margin-top: auto !important; align-self: stretch; }
+/* Contact cards */
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; line-height: 1.6; }
+.contact-card { background: rgba(255,255,255,.06); border-left: 4px solid var(--gold); border-radius: 0 .9rem .9rem 0; padding: .9rem 1.1rem; overflow-wrap: anywhere; }
+.contact-card.wide { grid-column: 1 / -1; }
+.contact-card strong { display: block; margin-bottom: .2rem; }
+@media (max-width: 800px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  #main-header { backdrop-filter: none !important; }
+  #main-header > .container { display: flex !important; align-items: center; justify-content: space-between; padding: .5rem 1rem !important; position: relative; }
+  .branding { padding: 0 !important; }
+  #main-header nav { position: static !important; min-height: 0 !important; margin: 0 !important; }
+  .burger { position: static !important; transform: none !important; margin: 0 !important; width: 42px !important; height: 42px !important; background: var(--green) !important; border-radius: 10px !important; }
+  .burger span { background: #fff !important; }
+  nav ul#nav-list { top: 100% !important; left: 0 !important; right: 0 !important; transform: none !important; width: auto !important; max-width: none !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 0 14px 14px !important; }
+}
+.intro { text-align: center !important; } .intro > * { margin-left: auto !important; margin-right: auto !important; } .intro p { max-width: 60ch; } .intro .features { justify-content: center !important; }
